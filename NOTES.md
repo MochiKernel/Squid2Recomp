@@ -58,3 +58,5 @@ Docked, the game asks for 2160 lines and lets a neural network enlarge a 1440 li
 - `pools:` lines count the GPU memory pools (`pool_hle.c`).
 - `HOS_LOG_SHADERS=1` brings back the slow shader messages. `HOS_NDSR=1` brings back the game's DLSS path.
 - `save_hle.c`: saves and settings go to `/data/splatoon/user`. The PS5 stores replace the whole app folder on an update.
+- `src/store/` is the small app for the PS5 stores, without game code. `scripts/store_zip.py` builds and packages it, `scripts/store_screen.py` draws its pictures. The zip must never hold a game build or anything from `title-local/`.
+- Raise `VERSION` and `contentVersion` (`title/sce_sys/param.json`) together for each release: the stores compare `contentVersion`.

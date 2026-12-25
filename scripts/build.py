@@ -178,6 +178,10 @@ except pipeline.Stop as error:
 param = os.path.join(app, "sce_sys", "param.json")
 with open(os.path.join(root, "title", "sce_sys", "param.json")) as f:
     ours = json.load(f)
+own_name = os.path.join(root, "title-local", "title-name.txt")   # your own name for the tile, if you want one
+if os.path.exists(own_name):
+    with open(own_name, encoding="utf-8") as f:
+        ours["localizedParameters"]["en-US"]["titleName"] = f.read().strip()
 with open(param, encoding="utf-8") as f:
     ours["attribute3"] = json.load(f)["attribute3"]
 with open(param, "w", encoding="utf-8") as f:

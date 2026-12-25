@@ -8,13 +8,13 @@
   "conceptId": "99302",
   "contentBadgeType": 1,
   "contentId": "UP9000-PPSA99302_00-SPLATOONRAIDERS0",
-  "contentVersion": "01.000.000",
+  "contentVersion": "01.000.001",
   "downloadDataSize": 256,
   "gameIntent": { "permittedIntents": [ { "intentType": "launchActivity" } ] },
   "kernel": { "flexibleMemorySize": 754974720 },
   "localizedParameters": {
     "defaultLanguage": "en-US",
-    "en-US": { "titleName": "Splatoon Raiders" }
+    "en-US": { "titleName": "Squid2Recomp" }
   },
   "masterVersion": "01.00",
   "requiredSystemSoftwareVersion": "0x0000000000000000",

@@ -40,6 +40,12 @@ This is an unofficial fan project. It is not affiliated with or endorsed by Nint
 
 Saves and settings are in `/data/splatoon/user` on the PS5, outside the game's folder, so updating or removing the game does not touch them.
 
+## Installing from a PS5 store
+
+If you install Squid2Recomp from a PS5 homebrew store, you get a small app without any game code. It shows how to build the game from your own copy. Build it as described below and copy the result to the PS5: it has the same title ID, so it takes the small app's place.
+
+When you install a newer version from the store, the small app comes back. Build again with that version. Your saves stay.
+
 ## Building
 
 You need:
