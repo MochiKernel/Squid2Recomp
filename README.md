@@ -10,6 +10,8 @@ A static recompilation project that runs the Nintendo Switch 2 game *Splatoon Ra
 >
 > Only game version **1.1.1** works. The build stops if it finds another one.
 
+**[Download the builder](https://github.com/MochiKernel/Squid2Recomp/releases)** (Mac, Linux and Windows), then follow [Building](#building).
+
 ## No game files here
 
 This repository holds only our own code, scripts and artwork. It does **not** contain the game, its code, its assets, keys, or a ready-to-run `eboot.bin`. Please do not ask for them.
@@ -46,7 +48,7 @@ You need:
 - Your own decrypted `.nup` dump of game version **1.1.1**
 - An **Apple Silicon Mac** with about **5 GB of free space**, not counting the dump. It was built on one with 16 GB of memory
 
-1. On this repository's page, press **Code**, then **Download ZIP**. Unzip it and open `Squid2Recomp.command`. A page opens in your browser. It runs only on your Mac and nothing is uploaded.
+1. Download **Source code (zip)** from the [Releases page](https://github.com/MochiKernel/Squid2Recomp/releases), unzip it and open `Squid2Recomp.command`. A page opens in your browser. It runs only on your Mac and nothing is uploaded.
 2. Choose your `.nup` file. The page lists anything that is missing and the command that installs it.
 3. Press **Build**. The first build took between 25 minutes and an hour on a 10-core Mac; later builds reuse what has not changed.
 4. Press **Open folder** and follow the steps on the page to copy the result to your PS5.
@@ -59,7 +61,7 @@ It was tested on firmware 13.60 with ShadowMountPlus. The home screen icon and w
 
 ### Linux and Windows (experimental)
 
-`packaging/` makes an AppImage that brings every tool it needs. GitHub Actions tests those tools on Ubuntu, Debian, Fedora, Arch and Windows, but **nobody has reported a full game build on Linux or Windows yet**. If you try it, please tell us how it went.
+There is also an AppImage on the [Releases page](https://github.com/MochiKernel/Squid2Recomp/releases) that brings every tool it needs. GitHub Actions tests those tools on Ubuntu, Debian, Fedora, Arch and Windows, but **nobody has reported a full game build on Linux or Windows yet**. If you try it, please tell us how it went.
 
 It needs a 64-bit PC, about 5 GB of free space, and Linux from 2024 or later (Ubuntu 24.04, Debian 13, Fedora 40, or newer). It keeps its files in `~/Squid2Recomp-builder`.
 
