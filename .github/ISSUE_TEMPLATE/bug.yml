@@ -1,0 +1,46 @@
+name: Bug report
+description: A crash, a graphics problem, or something that does not work
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach game files, keys, saves or build output (`eboot.bin`, `image.bin`).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Where you were in the game, what you did, and what you expected instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again?
+      options: [Every time, Sometimes, Only once]
+    validations:
+      required: true
+  - type: input
+    id: console
+    attributes:
+      label: Console and system software
+      placeholder: PS5 Slim, 13.60
+    validations:
+      required: true
+  - type: input
+    id: builder
+    attributes:
+      label: Where did you build it?
+      placeholder: Mac M2, 16 GB
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Drag the file here. It is the PS5's kernel log: run a klog server on the console, then save its output
+        (usually port 3232) on your computer while the problem happens. Not possible? Write "none".
+    validations:
+      required: true

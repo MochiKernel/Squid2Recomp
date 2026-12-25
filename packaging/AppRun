@@ -1,0 +1,30 @@
+#!/bin/bash
+# Start of the AppImage. The AppImage itself is read-only, so the builder's scripts are copied to a folder in the user's home
+# (about 10 MB) and everything it makes stays there too. The big tools (Python, LLVM) are used from inside the AppImage.
+#   Squid2Recomp.AppImage [dump.nup]          open the builder page
+#   Squid2Recomp.AppImage --build dump.nup    build in the terminal
+#   Squid2Recomp.AppImage --selftest          check that every tool works on this computer; no game needed
+set -euo pipefail
+here=$(dirname -- "$(readlink -f -- "$0")")
+data=${SQUID2_DATA:-$HOME/Squid2Recomp-builder}
+if [[ -d $data && ! -f $data/.squid2recomp && -n $(ls -A -- "$data") ]]; then
+    echo "$data already exists and is not a builder folder. Move it, or set SQUID2_DATA to another folder." >&2
+    exit 1
+fi
+mkdir -p -- "$data"
+if [[ ! -f $data/.squid2recomp || $(<"$here/app/VERSION") != "$(<"$data/.squid2recomp")" ]]; then
+    : > "$data/.squid2recomp"
+    for part in builder scripts src title; do
+        rm -rf -- "${data:?}/$part"
+        cp -R -- "$here/app/$part" "$data/$part"
+    done
+    chmod -R u+w "$data/builder" "$data/scripts" "$data/src" "$data/title"
+    cp -- "$here/app/VERSION" "$data/.squid2recomp"
+fi
+export RAIDERS_PYTHON="$here/python/bin/python3" LLVM_BIN="$here/llvm/bin"
+export SSL_CERT_FILE="$here/cacert.pem" PYTHONDONTWRITEBYTECODE=1 PATH="$here/bin:$PATH"
+case ${1:-} in
+    --build) shift; exec "$RAIDERS_PYTHON" -u "$data/builder/build.py" "$@" ;;
+    --selftest) exec "$RAIDERS_PYTHON" -u "$data/builder/selftest.py" ;;
+    *) exec "$RAIDERS_PYTHON" -u "$data/builder/app.py" "$@" ;;
+esac

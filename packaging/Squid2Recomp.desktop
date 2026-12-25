@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Squid2Recomp
+Comment=Build Squid2Recomp for the PS5 from your own game dump
+Exec=AppRun %f
+Icon=squid2recomp
+Categories=Utility;
+Terminal=false
