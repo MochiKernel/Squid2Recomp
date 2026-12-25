@@ -14,7 +14,7 @@ A static recompilation project that runs the Nintendo Switch 2 game *Splatoon Ra
 
 ## No game files here
 
-This repository holds only our own code, scripts and artwork. It does **not** contain the game, its code, its assets, keys, or a ready-to-run `eboot.bin`. Please do not ask for them.
+This repository holds only my own code, scripts and artwork, plus a free font. It does **not** contain the game, its code, its assets, keys, or a ready-to-run `eboot.bin`. Please do not ask for them.
 
 You bring your own dump and build on your own computer. Everything the build makes (`work/`, `eboot.bin`, `image.bin`) is derived from the game: **keep it to yourself and do not upload it.**
 
@@ -33,7 +33,6 @@ This is an unofficial fan project. It is not affiliated with or endorsed by Nint
 - One outdoor object is left out on purpose, because its broken shape covers the sky
 - Reverb can go missing after many scene changes
 - Buttons are shown with Nintendo names
-- The word filter for character names is off
 - Online play was not tried
 - Anything after the third location is untested
 
@@ -61,7 +60,11 @@ It was tested on firmware 13.60 with ShadowMountPlus. The home screen icon and w
 
 ### Linux and Windows (experimental)
 
-There is also an AppImage on the [Releases page](https://github.com/MochiKernel/Squid2Recomp/releases) that brings every tool it needs. GitHub Actions tests those tools on Ubuntu, Debian, Fedora, Arch and Windows, but **nobody has reported a full game build on Linux or Windows yet**. If you try it, please tell us how it went.
+There is also an AppImage on the [Releases page](https://github.com/MochiKernel/Squid2Recomp/releases) that brings every tool it needs.
+
+**This is experimental because I do not have a PC to test on.** GitHub Actions checks that the tools run on Ubuntu, Debian, Fedora, Arch and Windows, but I have not done a full game build on Linux or Windows.
+
+**If it works for you, please [open an issue](https://github.com/MochiKernel/Squid2Recomp/issues) to confirm it.** Tell me your system, how long the build took, and whether the game starts on your PS5. If it does not work, tell me that too.
 
 It needs a 64-bit PC, about 5 GB of free space, and Linux from 2024 or later (Ubuntu 24.04, Debian 13, Fedora 40, or newer). It keeps its files in `~/Squid2Recomp-builder`.
 
@@ -116,7 +119,7 @@ For a bug report, say what you were doing, your console and its firmware, and at
 
 This project stands on other people's work:
 
-- [ps5-kit](https://github.com/Cloudiny/dkb-ps5-recomp) by Cloudiny (GPL-3.0): the ready-made kit we build with
+- [ps5-kit](https://github.com/Cloudiny/dkb-ps5-recomp) by Cloudiny (GPL-3.0): the ready-made kit this project builds with
 - Longshot by MagicBeanDev, and its PS5 ports PS5_Longshot and PS5_Hookshot (GPL-3.0): the translator, runtime and renderer inside the kit
 - [PS5_Vulkan](https://github.com/mihawk-99/PS5_Vulkan) by mihawk-99 (GPL-3.0-or-later): Vulkan on the PS5 and ps5-native-tool, plus PS5_MihawkGen
 - Eden and suyu (GPL-3.0): the shader recompiler and texture decoders
@@ -129,4 +132,4 @@ For Windows and Linux, see [SPR Recomp](https://github.com/Elie-0066/SPR-Recomp-
 
 ## License
 
-[GPL-3.0](LICENSE). This covers our code only, not the game. The font has [its own licence](title/font-LICENSE.txt). *Splatoon* and related names belong to Nintendo.
+[GPL-3.0](LICENSE). This covers my code only, not the game. The font has [its own licence](title/font-LICENSE.txt). *Splatoon* and related names belong to Nintendo.
