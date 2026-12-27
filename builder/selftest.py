@@ -72,6 +72,7 @@ def main():
         out(clang, *flags, "-march=znver2", "-O2", "-c", source, "-o", ours)
         kit_patches.patch(kit, "vk_vk_vk_memory.o", tmp, readelf)
         os.replace(os.path.join(tmp, "vk_vk_vk_memory.o"), theirs)
+        kit_patches.show(kit, "host_ps5_win32_ps5.o", tmp, readelf, os.path.join(build.LLVM, "llvm-objcopy"))
         out(lld, "-r", ours, theirs, "-o", both)
         names = out(nm, both)
         if " T squid_test" not in names or "memory_sync" not in names:

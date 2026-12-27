@@ -23,6 +23,7 @@ sys.dont_write_bytecode = True
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(root, "scripts"))
 from kit_patches import patched_objects  # noqa: E402
+from settings import settings  # noqa: E402
 
 args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 args.add_argument("dump", help="your .nup dump of Splatoon Raiders 1.1.1")
@@ -39,7 +40,7 @@ work = os.path.abspath(os.environ.get("RAIDERS_WORK") or os.path.join(root, "wor
 native = os.environ.get("PS5_NATIVE_TOOL") or os.path.join(kit_root if linux else root, "tools", "bin", "ps5-native-tool")
 python = os.environ.get("RAIDERS_PYTHON") or os.path.join(root, "tools", "venv", "bin", "python")
 llvm = os.environ.get("LLVM_BIN") or ("/usr/lib/llvm-18/bin" if linux else "/opt/homebrew/opt/llvm@18/bin")
-clang, lld, nm, readelf = (os.path.join(llvm, n) for n in ("clang", "ld.lld", "llvm-nm", "llvm-readelf"))
+clang, lld, nm, readelf, objcopy = (os.path.join(llvm, n) for n in ("clang", "ld.lld", "llvm-nm", "llvm-readelf", "llvm-objcopy"))
 font = os.path.join(root, "title-local", "font.ttf")   # your own, if there is one
 if not os.path.exists(font):
     font = os.path.join(root, "title", "font.ttf")
@@ -116,17 +117,20 @@ import pipeline  # noqa: E402
 with open(os.path.join(kit, "kit.json")) as f:
     info = json.load(f)
 info["title_id"] = TITLE_ID
-info["objects"] = patched_objects(kit, info["objects"], os.path.join(work, "runtime"), readelf)
+info["objects"] = patched_objects(kit, info["objects"], os.path.join(work, "runtime"), readelf, objcopy)
 
 # Functions of the kit and the game that src/runtime stands in front of.
 ADD_REVERB = "_ZN2nn5audio14AddI3dl2ReverbEPNS0_19AudioRendererConfigEPNS0_15I3dl2ReverbTypeEPvmPNS0_"
 WRAP = {
     "watch_hle.c": ["hos_vcore_away"],
     "exit_hle.c": ["sceSystemServiceLoadExec"],
+    "give_back_hle.c": ["hos_ps5_direct_room"],
     "log_hle.c": ["hos_log"],
     "save_hle.c": ["ps5_klog_capture_stderr"],
     "pool_hle.c": ["hos_gpu_pools"],
+    "tls_hle.c": ["imp__ZN2nn2os15AllocateTlsSlotEPNS0_7TlsSlotEPFvmE", "imp__ZN2nn2os11FreeTlsSlotENS0_7TlsSlotE", "a64_icall"],
     "ndsr_hle.c": ["f_810b94a0", "f_810b9870"],
+    "rtpool_hle.c": ["f_832c5120"],
     "res_hle.c": ["imp__ZN2nn2oe23GetCurrentGraphicsScaleEv"],
     "ngc_hle.c": ["f_854adee0", "f_854aed50", "f_854ade20", "f_854ae760"],
     "gyro_hle.c": ["hos_sdl_pad_has_sensor", "hos_sdl_pad_sensor_enable", "hos_sdl_pad_sensor"],
@@ -197,29 +201,8 @@ if not os.path.exists(os.path.join(personal, "pic1.dds")):
     shutil.copyfile(os.path.join(art, "pic0.dds"), os.path.join(art, "pic1.dds"))
 shutil.copyfile(font, os.path.join(app, "font.ttf"))
 
-# The runtime reads hookshot_test_env.txt INSTEAD of longshot_env.txt, so it holds the kit's profile and our lines.
 with open(os.path.join(app, "longshot_env.txt"), encoding="utf-8") as f:
-    env = f.read()
-env = env.replace("RX_VK_TEX_MAX_DIM=512", "RX_VK_TEX_MAX_DIM=1024").replace("RX_VK_TEX_SKIP_MB=2\n", "RX_VK_TEX_SKIP_MB=16\n")
-env += """\
-HOS_PS5_NUP=/data/splatoon/%s
-HOS_GAME_INTERVAL=1
-# shaders that are not drawn, one ID per line; read again while the game runs
-RX_VK_SKIP_FILE=/data/splatoon/skip.txt
-# real pixel counts: without them the game thinks the player always stands in enemy ink
-RX_VK_OCC_QUERIES=2
-RX_VK_ASYNC=1
-RX_VK_FRAMEGEN=0
-# load each program when the game makes it; the kit can switch to loading all of them before the title, over a minute each time
-RX_VK_LOAD=create
-# picture: 1 = handheld mode; the display size; the most lines the 3D is drawn at (1440 is lighter)
-HOS_HANDHELD=0
-HOS_PS5_DISPLAY=2560x1440
-HOS_DOCKED_LINES=2160
-HOS_RES_TIER=0
-RX_VK_UPSCALE_LOG=1
-RX_VK_EXPOSURE_LOG=1
-""" % os.path.basename(args.dump)
+    env = settings(f.read(), "/data/splatoon/skip.txt", "/data/splatoon/" + os.path.basename(args.dump))
 with open(os.path.join(app, "hookshot_test_env.txt"), "w", encoding="utf-8", newline="\n") as f:
     f.write(env)
 data = os.path.join(out, "splatoon")

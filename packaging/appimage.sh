@@ -37,7 +37,7 @@ rm -rf "$app"/python/lib/python3.13/{test,idlelib,ensurepip} "$app"/python/{incl
 
 # --- LLVM 18, zstd, and every library they need except glibc itself
 llvm=/usr/lib/llvm-18
-for tool in clang ld.lld llvm-nm llvm-readelf; do cp -L "$llvm/bin/$tool" "$app/llvm/bin/$tool"; done
+for tool in clang ld.lld llvm-nm llvm-readelf llvm-objcopy; do cp -L "$llvm/bin/$tool" "$app/llvm/bin/$tool"; done
 mkdir -p "$app/llvm/lib/clang/18"
 cp -RL "$llvm/lib/clang/18/include" "$app/llvm/lib/clang/18/include"
 cp -L "$(command -v zstd)" "$app/bin/zstd"

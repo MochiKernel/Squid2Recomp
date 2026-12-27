@@ -112,7 +112,7 @@ def check(nup):
     def add(name, ok, note, fix=""):
         items.append({"name": name, "ok": ok, "note": note, "fix": fix})
 
-    llvm = all(os.path.exists(os.path.join(LLVM, t)) for t in ("clang", "ld.lld", "llvm-nm", "llvm-readelf"))
+    llvm = all(os.path.exists(os.path.join(LLVM, t)) for t in ("clang", "ld.lld", "llvm-nm", "llvm-readelf", "llvm-objcopy"))
     if LINUX:
         pc = platform.machine() == "x86_64"
         add("64-bit PC", pc, "Ready (experimental)" if pc else "Only x86-64 computers are supported on Linux")

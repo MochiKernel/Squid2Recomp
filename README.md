@@ -10,13 +10,13 @@ A static recompilation project that runs the Nintendo Switch 2 game *Splatoon Ra
 >
 > Only game version **1.1.1** works. The build stops if it finds another one.
 
-**[Download the builder](https://github.com/MochiKernel/Squid2Recomp/releases)** (Mac, Linux and Windows), then follow [Building](#building).
+**You don't need a computer to build it.** The PS5 makes the game's code itself, from your own dump, in about 22 minutes. **[Download](https://github.com/MochiKernel/Squid2Recomp/releases)** the app, then follow [Install](#install).
 
 ## No game files here
 
-This repository holds only my own code, scripts and artwork, plus a free font. It does **not** contain the game, its code, its assets, keys, or a ready-to-run `eboot.bin`. Please do not ask for them.
+This repository holds only my own code, scripts and artwork, plus a free font. It does **not** contain the game, its code, its assets, keys, or a ready-to-run game. Please do not ask for them.
 
-You bring your own dump and build on your own computer. Everything the build makes (`work/`, `eboot.bin`, `image.bin`) is derived from the game: **keep it to yourself and do not upload it.**
+You bring your own dump, and your own console builds from it. Everything the build makes (`game_code.so`, `image.bin`, and the `eboot.bin` of a build on a computer) is derived from the game: **keep it to yourself and do not upload it.**
 
 This is an unofficial fan project. It is not affiliated with or endorsed by Nintendo or Sony.
 
@@ -30,23 +30,51 @@ This is an unofficial fan project. It is not affiliated with or endorsed by Nint
 ## Known issues
 
 - One piece of a yellow wreck, far out at sea, flickers between two positions
-- One outdoor object is left out on purpose, because its broken shape covers the sky
+- Sublevel 1 is far too bright: the ground, buildings and enemies look nearly white. It can be played, and the next level looks normal
+- One outdoor object is left out on purpose, because its broken shape covers the sky (shader `5471940d0782b57d`, see [NOTES.md](NOTES.md))
 - Reverb can go missing after many scene changes
-- Buttons are shown with Nintendo names
+- Buttons are shown with Nintendo names, see [Buttons](#buttons)
 - Online play was not tried
 - Anything after the third location is untested
+
+## Install
+
+You need a jailbroken PS5 (tested on firmware 13.60 with ShadowMountPlus), your own decrypted `.nup` dump of game version **1.1.1**, and about 2 GB of free space besides the dump.
+
+1. Download `PPSA99302.zip` (the game's app) from the [Releases page](https://github.com/MochiKernel/Squid2Recomp/releases) and [`PPSA99436.zip`](https://github.com/MochiKernel/MochiBuilder/releases/download/v0.1.0-beta/PPSA99436.zip) (**Mochi Builder**).
+2. Unzip both and copy the two folders to `/data/homebrew/` on the PS5.
+3. Copy your `.nup` file to `/data/mochi/`. If an earlier version left it in `/data/splatoon/`, it can stay there.
+4. Open **Mochi Builder**, choose the game with up and down on the D-pad, and press ✕. It takes about 22 minutes. Keep the app open until it is finished.
+5. Close Mochi Builder and open **Squid2Recomp**.
+
+If something is missing, the game's app says what it is. Keep the `.nup` file: the game reads its pictures, sounds and levels from it.
+
+An update of the game's app needs a new build only when the part that is built has changed. Mochi Builder shows "Built already" if there is nothing to do.
+
+If the tile was installed before without a wallpaper, the console may keep the old look: delete the tile, restart the PS5, jailbreak again and let it install once more.
+
+## Buttons
+
+The game shows the Switch's names:
+
+| Shown | On the DualSense |
+|---|---|
+| A | ○ |
+| B | ✕ |
+| X | △ |
+| Y | □ |
+| L, R | L1, R1 |
+| ZL, ZR | L2, R2 |
+| + | Options |
+| − | Press the touch pad (the game asks for it in cutscenes) |
 
 ## Saves
 
 Saves and settings are in `/data/splatoon/user` on the PS5, outside the game's folder, so updating or removing the game does not touch them.
 
-## Installing from a PS5 store
+## Building on a computer instead
 
-If you install Squid2Recomp from a PS5 homebrew store, you get a small app without any game code. It shows how to build the game from your own copy. Build it as described below and copy the result to the PS5: it has the same title ID, so it takes the small app's place.
-
-When you install a newer version from the store, the small app comes back. Build again with that version. Your saves stay.
-
-## Building
+You don't need this to play. It makes the game as one large program, as the first releases did.
 
 You need:
 
@@ -60,13 +88,9 @@ You need:
 
 If macOS will not open the file, right-click it and choose **Open**.
 
-### On the PS5
-
-It was tested on firmware 13.60 with ShadowMountPlus. The home screen icon and wallpaper come with the build. If the tile was installed before without a wallpaper, the console may keep the old look: delete the tile, restart the PS5, jailbreak again and let it install once more.
-
 ### Linux and Windows (experimental)
 
-There is also an AppImage on the [Releases page](https://github.com/MochiKernel/Squid2Recomp/releases) that brings every tool it needs.
+There is also an AppImage that brings every tool it needs, with the [0.1.1 release](https://github.com/MochiKernel/Squid2Recomp/releases/tag/v0.1.1-beta). It builds that version, without the fixes that came later.
 
 **This is experimental because I do not have a PC to test on.** GitHub Actions checks that the tools run on Ubuntu, Debian, Fedora, Arch and Windows, but I have not done a full game build on Linux or Windows.
 
@@ -110,6 +134,7 @@ Edit `hookshot_test_env.txt` in the app's folder while the game is closed.
 | Line | Meaning |
 |---|---|
 | `HOS_DOCKED_LINES=2160` | Lines the 3D is drawn at. `1440` is lighter |
+| `HOS_RT_POOL_MB=512` | Memory for the render textures. Without it a new game can crash at 2160 lines |
 | `HOS_PS5_DISPLAY=2560x1440` | Size of the picture sent to the screen |
 | `HOS_HANDHELD=0` | `1` runs the game in handheld mode at 1920x1080 |
 
@@ -126,6 +151,8 @@ For a bug report, say what you were doing, your console and its firmware, and at
 This project stands on other people's work:
 
 - [ps5-kit](https://github.com/Cloudiny/dkb-ps5-recomp) by Cloudiny (GPL-3.0): the ready-made kit this project builds with
+- [dread-ps5](https://github.com/ayanemran/dread-ps5) by ayanemran (GPL-3.0): the first to compile a game inside a PS5 app, which showed that it can be done
+- [Mochi Builder](https://github.com/MochiKernel/MochiBuilder), my own: builds the game's code on the console, and has the screens of the game's app
 - Longshot by MagicBeanDev, and its PS5 ports PS5_Longshot and PS5_Hookshot (GPL-3.0): the translator, runtime and renderer inside the kit
 - [PS5_Vulkan](https://github.com/mihawk-99/PS5_Vulkan) by mihawk-99 (GPL-3.0-or-later): Vulkan on the PS5 and ps5-native-tool, plus PS5_MihawkGen
 - Eden and suyu (GPL-3.0): the shader recompiler and texture decoders

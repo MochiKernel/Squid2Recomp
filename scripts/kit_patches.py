@@ -1,4 +1,4 @@
-"""Byte patches for two object files of ps5-kit-v1. The kit is not changed: the patched COPIES go in work/runtime.
+"""Patches for three object files of ps5-kit-v1. The kit is not changed: the patched COPIES go in work/runtime.
 
 Each patch is (section, offset, old bytes, new bytes). If the old bytes are not there the kit is another version: we stop.
 """
@@ -38,13 +38,47 @@ MEMORY = [
 
 PATCHES = {"vk_vk_vk_replay.o": REPLAY, "vk_vk_vk_memory.o": MEMORY}
 
+# Private variables that src/runtime/give_back_hle.c needs, under names of their own.
+SHOWN = {"host_ps5_win32_ps5.o": {"free_units": "ps5_free_units", "free_count": "ps5_free_count", "window_lock": "ps5_window_lock"}}
 
-def patched_objects(kit, names, out, readelf):
+# Weak functions that a file of src/runtime replaces and still calls: the kit's own gets this second name.
+SECOND_NAMES = {"vk_vk_vk_shader.o": {"_ZN6Shader6Ampere19LowerToMaxwellRulesENSt3__14spanIKNS0_11InstructionELm18446744073709551615EEE": "kit_lower_rules"}}
+
+
+def patched_objects(kit, names, out, readelf, objcopy):
     """The kit's object list, with the patched ones replaced by the path of their patched copy."""
-    missing = [n for n in PATCHES if names.count(n) != 1]
+    missing = [n for n in list(PATCHES) + list(SHOWN) + list(SECOND_NAMES) if names.count(n) != 1]
     if missing:
         raise SystemExit("STOP: %s is not in the kit's object list" % ", ".join(missing))
-    return [patch(kit, n, out, readelf) if n in PATCHES else n for n in names]
+    return [patch(kit, n, out, readelf) if n in PATCHES else show(kit, n, out, readelf, objcopy) if n in SHOWN
+            else second_name(kit, n, out, readelf, objcopy) if n in SECOND_NAMES else n for n in names]
+
+
+def second_name(kit, name, out, readelf, objcopy):
+    source, target = os.path.join(kit, "obj", name), os.path.join(out, name)
+    symbols = [line.split() for line in subprocess.run([readelf, "-sW", source], capture_output=True, text=True, check=True).stdout.splitlines()]
+    options = []
+    for old, new in SECOND_NAMES[name].items():
+        found = [s for s in symbols if len(s) == 8 and s[7] == old and s[3] == "FUNC" and s[4] == "WEAK" and int(s[1], 16) == 0]
+        if len(found) != 1:
+            raise SystemExit("STOP: %s is not the one from ps5-kit-v1: %s is not there" % (name, old))
+        options.append("--add-symbol=%s=.text.%s:0,global,function" % (new, old))   # the function has a section of its own
+    os.makedirs(out, exist_ok=True)
+    subprocess.run([objcopy] + options + [source, target], check=True)
+    return target
+
+
+def show(kit, name, out, readelf, objcopy):
+    source, target = os.path.join(kit, "obj", name), os.path.join(out, name)
+    symbols = [line.split() for line in subprocess.run([readelf, "-sW", source], capture_output=True, text=True, check=True).stdout.splitlines()]
+    options = []
+    for old, new in SHOWN[name].items():
+        if sum(len(s) == 8 and s[7] == old and s[4] == "LOCAL" for s in symbols) != 1:
+            raise SystemExit("STOP: %s is not the one from ps5-kit-v1: %s is not there" % (name, old))
+        options += ["--globalize-symbol=" + old, "--redefine-sym=%s=%s" % (old, new)]
+    os.makedirs(out, exist_ok=True)
+    subprocess.run([objcopy] + options + [source, target], check=True)
+    return target
 
 
 def patch(kit, name, out, readelf):
