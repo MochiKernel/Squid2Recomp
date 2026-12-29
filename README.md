@@ -10,11 +10,13 @@ A static recompilation project that runs the Nintendo Switch 2 game *Splatoon Ra
 >
 > Only game version **1.1.1** works. The build stops if it finds another one.
 
+> **This is not a piracy project.** It contains no game, no game files and no keys, and it never will. **Please do not ask for game dumps, `.nup`/`.nsp`/`.xci` files, download links, or where to find version 1.1.1, in issues, comments or messages. Such requests will be ignored.** You need your own legally obtained copy of the game, dumped from your own console. If you cannot dump version 1.1.1 yourself, this project cannot run for you, and that is not something I can fix.
+
 **You don't need a computer to build it.** The PS5 makes the game's code itself, from your own dump, in about 22 minutes. **[Download](https://github.com/MochiKernel/Squid2Recomp/releases)** the app, then follow [Install](#install).
 
 ## No game files here
 
-This repository holds only my own code, scripts and artwork, plus a free font. It does **not** contain the game, its code, its assets, keys, or a ready-to-run game. Please do not ask for them.
+This repository holds only my own code, scripts and artwork, plus a free font. It does **not** contain the game, its code, its assets, keys, or a ready-to-run game. Please do not ask for them, and do not ask where to get a dump or a particular game version. Nobody here will share or point to one.
 
 You bring your own dump, and your own console builds from it. Everything the build makes (`game_code.so`, `image.bin`, and the `eboot.bin` of a build on a computer) is derived from the game: **keep it to yourself and do not upload it.**
 
