@@ -4,7 +4,7 @@
 
 # Squid2Recomp
 
-A static recompilation project that runs the Nintendo Switch 2 game *Splatoon Raiders* on a jailbroken PS5, from your own copy of the game.
+A static recompilation project that runs the NS2 game *Splatoon Raiders* on a jailbroken PS5 from your own copy of the game.
 
 > **Status: playable, but not finished.** I tested the opening, character creation, the hub, the gear menu and the story up to the third location on one PS5, without a crash there. I have not played the game to the end and may not, so the code is open for anyone who wants to take it further.
 >
